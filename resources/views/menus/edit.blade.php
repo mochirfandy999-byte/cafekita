@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 
@@ -28,14 +27,16 @@
             color: #3b4e3f;
         }
 
-        .form-control, .form-select {
+        .form-control,
+        .form-select {
             border-radius: 10px;
             border: 1.5px solid #e1e7e2;
             font-size: 14px;
             padding: 10px 14px;
         }
 
-        .form-control:focus, .form-select:focus {
+        .form-control:focus,
+        .form-select:focus {
             border-color: #2d6a4f;
             box-shadow: 0 0 0 0.2rem rgba(45, 106, 79, 0.15);
         }
@@ -148,8 +149,7 @@
         {{-- FORM EDIT --}}
         <div class="card border-0 shadow-sm rounded-4 bg-white p-4">
 
-            <form action="{{ route('menus.update', $menu->id) }}"
-                  method="POST">
+            <form action="{{ route('menus.update', $menu->id) }}" method="POST" id="form-menu">
 
                 @csrf
                 @method('PUT')
@@ -168,10 +168,7 @@
                             Kode Menu
                         </label>
 
-                        <input type="text"
-                               class="form-control"
-                               value="{{ $menu->kode_menu }}"
-                               readonly>
+                        <input type="text" class="form-control" value="{{ $menu->kode_menu }}" readonly>
 
                         <div class="kode-info">
                             Kode menu tidak dapat diubah.
@@ -186,18 +183,13 @@
                             Kategori Menu *
                         </label>
 
-                        <select name="kategori"
-                                id="kategori"
-                                class="form-select"
-                                required>
+                        <select name="kategori" id="kategori" class="form-select" required>
 
-                            <option value="makanan"
-                                {{ old('kategori', $menu->kategori) == 'makanan' ? 'selected' : '' }}>
+                            <option value="makanan" {{ old('kategori', $menu->kategori) == 'makanan' ? 'selected' : '' }}>
                                 Makanan
                             </option>
 
-                            <option value="minuman"
-                                {{ old('kategori', $menu->kategori) == 'minuman' ? 'selected' : '' }}>
+                            <option value="minuman" {{ old('kategori', $menu->kategori) == 'minuman' ? 'selected' : '' }}>
                                 Minuman
                             </option>
 
@@ -212,40 +204,29 @@
                             Nama Menu *
                         </label>
 
-                        <input type="text"
-                               name="nama_menu"
-                               class="form-control"
-                               placeholder="Masukkan nama menu"
-                               value="{{ old('nama_menu', $menu->nama_menu) }}"
-                               maxlength="255"
-                               required>
+                        <input type="text" name="nama_menu" class="form-control" placeholder="Masukkan nama menu"
+                            value="{{ old('nama_menu', $menu->nama_menu) }}" maxlength="255" required>
 
                     </div>
 
                     {{-- VARIAN --}}
-                    <div class="col-md-6"
-                         id="varian-container"
-                         style="display: none;">
+                    <div class="col-md-6" id="varian-container" style="display: none;">
 
                         <label class="form-label">
                             Varian Minuman *
                         </label>
 
-                        <select name="varian"
-                                id="varian"
-                                class="form-select">
+                        <select name="varian" id="varian" class="form-select">
 
                             <option value="">
                                 -- Pilih Varian --
                             </option>
 
-                            <option value="ice"
-                                {{ old('varian', $menu->varian) == 'ice' ? 'selected' : '' }}>
+                            <option value="ice" {{ old('varian', $menu->varian) == 'ice' ? 'selected' : '' }}>
                                 Ice (Dingin)
                             </option>
 
-                            <option value="hot"
-                                {{ old('varian', $menu->varian) == 'hot' ? 'selected' : '' }}>
+                            <option value="hot" {{ old('varian', $menu->varian) == 'hot' ? 'selected' : '' }}>
                                 Hot (Panas)
                             </option>
 
@@ -266,15 +247,9 @@
                                 Rp
                             </span>
 
-                            <input type="text"
-                                   name="harga"
-                                   id="harga"
-                                   class="form-control"
-                                   inputmode="numeric"
-                                   autocomplete="off"
-                                   placeholder="Contoh: 15.000"
-                                   value="{{ old('harga', $menu->harga) }}"
-                                   required>
+                            <input type="text" name="harga" id="harga" class="form-control" inputmode="numeric"
+                                autocomplete="off" placeholder="Contoh: 15.000"
+                                value="{{ old('harga') !== null ? old('harga') : (int) $menu->harga }}" required>
 
                         </div>
 
@@ -289,15 +264,18 @@
                 {{-- TOMBOL --}}
                 <div class="d-flex justify-content-between align-items-center pt-3 border-top">
 
-                    <a href="{{ route('menus.index') }}"
-                       class="btn-back">
+                    <a href="{{ route('menus.index') }}" class="btn-back">
+
                         <i class="bi bi-arrow-left"></i>
                         Kembali
+
                     </a>
 
                     <button type="submit" class="btn-theme-primary">
+
                         <i class="bi bi-floppy me-1"></i>
                         Simpan Perubahan
+
                     </button>
 
                 </div>
@@ -311,8 +289,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
-
-        // Pengaturan varian berdasarkan kategori
+        // PENGATURAN VARIAN BERDASARKAN KATEGORI
         const kategori = document.getElementById('kategori');
         const varianContainer = document.getElementById('varian-container');
         const varian = document.getElementById('varian');
@@ -336,33 +313,53 @@
 
         kategori.addEventListener('change', aturVarian);
 
-        // Menjalankan saat halaman pertama kali dibuka
         aturVarian();
 
 
-        // Format harga Rupiah
+        // FORMAT HARGA RUPIAH
         const harga = document.getElementById('harga');
+        const form = document.getElementById('form-menu');
 
-        function formatRupiah(angka) {
+        // Mengambil angka saja
+        function angkaMurni(nilai) {
 
-            const angkaBersih = angka.replace(/\D/g, '');
-
-            if (angkaBersih === '') {
-                return '';
-            }
-
-            return angkaBersih.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+            return String(nilai).replace(/\D/g, '');
 
         }
 
-        harga.addEventListener('input', function () {
-            this.value = formatRupiah(this.value);
-        });
+        // Memberikan format titik ribuan
+        function formatRupiah(nilai) {
 
-        // Format harga yang sudah tersimpan
+            let angka = angkaMurni(nilai);
+
+            if (angka === '') {
+                return '';
+            }
+
+            return angka.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+        }
+
+        // Format ketika halaman pertama dibuka
         harga.value = formatRupiah(harga.value);
 
+        // Format ketika pengguna mengetik
+        harga.addEventListener('input', function () {
+
+            this.value = formatRupiah(this.value);
+
+        });
+
+
+        // SEBELUM DIKIRIM KE DATABASE
+        // HAPUS TITIK PEMISAH RIBUAN
+        form.addEventListener('submit', function () {
+
+            harga.value = angkaMurni(harga.value);
+
+        });
     </script>
 
 </body>
+
 </html>

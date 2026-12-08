@@ -8,19 +8,12 @@
     <title>Dashboard - CafeKita</title>
 
     {{-- Bootstrap 5 --}}
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     {{-- Bootstrap Icons --}}
-    <link
-        rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-    >
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <style>
-
         * {
             box-sizing: border-box;
         }
@@ -44,11 +37,9 @@
             height: 100vh;
             padding: 25px 18px;
             background:
-                linear-gradient(
-                    160deg,
+                linear-gradient(160deg,
                     #1f3929,
-                    #304e3a
-                );
+                    #304e3a);
             color: white;
             z-index: 1000;
             overflow-y: auto;
@@ -68,8 +59,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: rgba(255,255,255,0.12);
-            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.15);
             color: #d9b56d;
             font-size: 24px;
         }
@@ -86,14 +77,14 @@
         }
 
         .brand-text small {
-            color: rgba(255,255,255,0.58);
+            color: rgba(255, 255, 255, 0.58);
             font-size: 11px;
         }
 
         .menu-title {
             padding: 0 12px;
             margin: 12px 0 10px;
-            color: rgba(255,255,255,0.42);
+            color: rgba(255, 255, 255, 0.42);
             font-size: 10px;
             font-weight: 700;
             letter-spacing: 1.2px;
@@ -111,7 +102,7 @@
             align-items: center;
             gap: 13px;
             padding: 12px 14px;
-            color: rgba(255,255,255,0.72);
+            color: rgba(255, 255, 255, 0.72);
             text-decoration: none;
             border-radius: 12px;
             font-size: 14px;
@@ -126,13 +117,13 @@
         }
 
         .sidebar-menu a:hover {
-            background: rgba(255,255,255,0.09);
+            background: rgba(255, 255, 255, 0.09);
             color: white;
             transform: translateX(2px);
         }
 
         .sidebar-menu a.active {
-            background: rgba(255,255,255,0.13);
+            background: rgba(255, 255, 255, 0.13);
             color: white;
             box-shadow: inset 3px 0 0 #d9b56d;
         }
@@ -144,7 +135,7 @@
         .logout-menu {
             margin-top: 25px;
             padding-top: 18px;
-            border-top: 1px solid rgba(255,255,255,0.10);
+            border-top: 1px solid rgba(255, 255, 255, 0.10);
         }
 
         .logout-menu button {
@@ -156,14 +147,14 @@
             border: none;
             border-radius: 12px;
             background: transparent;
-            color: rgba(255,255,255,0.68);
+            color: rgba(255, 255, 255, 0.68);
             font-size: 14px;
             text-align: left;
             transition: 0.2s;
         }
 
         .logout-menu button:hover {
-            background: rgba(255,255,255,0.08);
+            background: rgba(255, 255, 255, 0.08);
             color: #ffb0b0;
         }
 
@@ -270,12 +261,10 @@
             border-radius: 22px;
             color: white;
             background:
-                linear-gradient(
-                    125deg,
+                linear-gradient(125deg,
                     #294735,
-                    #456a50
-                );
-            box-shadow: 0 12px 30px rgba(48,78,58,0.16);
+                    #456a50);
+            box-shadow: 0 12px 30px rgba(48, 78, 58, 0.16);
             margin-bottom: 25px;
         }
 
@@ -285,7 +274,7 @@
             width: 230px;
             height: 230px;
             border-radius: 50%;
-            border: 1px solid rgba(255,255,255,0.09);
+            border: 1px solid rgba(255, 255, 255, 0.09);
             right: -80px;
             top: -100px;
         }
@@ -296,7 +285,7 @@
             width: 160px;
             height: 160px;
             border-radius: 50%;
-            border: 1px solid rgba(255,255,255,0.07);
+            border: 1px solid rgba(255, 255, 255, 0.07);
             right: 15px;
             bottom: -100px;
         }
@@ -307,7 +296,7 @@
         }
 
         .welcome-label {
-            color: rgba(255,255,255,0.65);
+            color: rgba(255, 255, 255, 0.65);
             font-size: 12px;
             margin-bottom: 7px;
         }
@@ -325,7 +314,7 @@
         .welcome-description {
             margin: 9px 0 0;
             max-width: 600px;
-            color: rgba(255,255,255,0.70);
+            color: rgba(255, 255, 255, 0.70);
             font-size: 13px;
         }
 
@@ -335,7 +324,7 @@
             top: 50%;
             transform: translateY(-50%);
             font-size: 80px;
-            color: rgba(255,255,255,0.08);
+            color: rgba(255, 255, 255, 0.08);
         }
 
 
@@ -368,13 +357,13 @@
             border-radius: 18px;
             background: white;
             border: 1px solid #e9ede9;
-            box-shadow: 0 5px 18px rgba(35,54,41,0.04);
+            box-shadow: 0 5px 18px rgba(35, 54, 41, 0.04);
             transition: 0.2s ease;
         }
 
         .stat-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 12px 25px rgba(35,54,41,0.08);
+            box-shadow: 0 12px 25px rgba(35, 54, 41, 0.08);
         }
 
         .stat-top {
@@ -438,7 +427,7 @@
         .quick-card:hover {
             transform: translateY(-2px);
             border-color: #d7dfd9;
-            box-shadow: 0 10px 22px rgba(35,54,41,0.06);
+            box-shadow: 0 10px 22px rgba(35, 54, 41, 0.06);
         }
 
         .quick-icon {
@@ -576,7 +565,6 @@
             }
 
         }
-
     </style>
 </head>
 
@@ -584,7 +572,7 @@
     @include('layouts.sidebar')
 
     {{-- =====================================================
-         SIDEBAR
+    SIDEBAR
     ====================================================== --}}
 
     <aside class="sidebar">
@@ -617,10 +605,7 @@
         <div class="sidebar-menu">
 
             {{-- Dashboard (Semua Role) --}}
-            <a
-                href="{{ route('dashboard') }}"
-                class="{{ request()->routeIs('dashboard') ? 'active' : '' }}"
-            >
+            <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
                 <i class="bi bi-grid-1x2-fill"></i>
                 <span>Dashboard</span>
             </a>
@@ -629,29 +614,23 @@
             {{-- Data Meja (Hanya Kasir) --}}
             @if(auth()->user()->role === 'kasir')
 
-                <a
-                    href="{{ route('mejas.index') }}"
-                    class="{{ request()->routeIs('mejas.*') ? 'active' : '' }}"
-                >
+                <a href="{{ route('mejas.index') }}" class="{{ request()->routeIs('mejas.*') ? 'active' : '' }}">
                     <i class="bi bi-grid-3x3-gap-fill"></i>
                     <span>Data Meja</span>
                 </a>
 
             @endif
-{{-- Data Menu (Hanya Kasir) --}}
-@if(auth()->user()->role === 'kasir')
-    <a href="{{ route('menus.index') }}" class="{{ request()->routeIs('menus.*') ? 'active' : '' }}">
-        <i class="bi bi-journal-text"></i>
-        <span>Data Menu</span>
-    </a>
-@endif
+            {{-- Data Menu (Hanya Kasir) --}}
+            @if(auth()->user()->role === 'kasir')
+                <a href="{{ route('menus.index') }}" class="{{ request()->routeIs('menus.*') ? 'active' : '' }}">
+                    <i class="bi bi-journal-text"></i>
+                    <span>Data Menu</span>
+                </a>
+            @endif
             {{-- Pemesanan (Kasir & Staff Dapur) --}}
             @if(in_array(auth()->user()->role, ['kasir', 'staff_dapur']))
 
-                <a
-                    href="{{ route('pemesanans.index') }}"
-                    class="{{ request()->routeIs('pemesanans.*') ? 'active' : '' }}"
-                >
+                <a href="{{ route('pemesanans.index') }}" class="{{ request()->routeIs('pemesanans.*') ? 'active' : '' }}">
                     <i class="bi bi-receipt-cutoff"></i>
                     <span>Pemesanan</span>
                 </a>
@@ -662,10 +641,7 @@
             {{-- Reservasi (Hanya Kasir) --}}
             @if(auth()->user()->role === 'kasir')
 
-                <a
-                    href="{{ route('reservasis.index') }}"
-                    class="{{ request()->routeIs('reservasis.*') ? 'active' : '' }}"
-                >
+                <a href="{{ route('reservasis.index') }}" class="{{ request()->routeIs('reservasis.*') ? 'active' : '' }}">
                     <i class="bi bi-calendar-check-fill"></i>
                     <span>Reservasi</span>
                 </a>
@@ -676,10 +652,7 @@
             {{-- Laporan (Khusus Manager) --}}
             @if(auth()->user()->role === ['manager', 'kasir'])
 
-                <a
-                    href="{{ route('laporan.index') }}"
-                    class="{{ request()->routeIs('laporan.*') ? 'active' : '' }}"
-                >
+                <a href="{{ route('laporan.index') }}" class="{{ request()->routeIs('laporan.*') ? 'active' : '' }}">
                     <i class="bi bi-bar-chart-fill"></i>
                     <span>Laporan</span>
                 </a>
@@ -692,10 +665,7 @@
         {{-- Logout --}}
         <div class="logout-menu">
 
-            <form
-                action="{{ route('logout') }}"
-                method="POST"
-            >
+            <form action="{{ route('logout') }}" method="POST">
 
                 @csrf
 
@@ -715,7 +685,7 @@
 
 
     {{-- =====================================================
-         MAIN CONTENT
+    MAIN CONTENT
     ====================================================== --}}
 
     <main class="main-content">
@@ -1013,10 +983,7 @@
 
                     <div class="col-12 col-md-6 col-xl-4">
 
-                        <a
-                            href="{{ route('mejas.index') }}"
-                            class="quick-card"
-                        >
+                        <a href="{{ route('mejas.index') }}" class="quick-card">
 
                             <div class="quick-icon">
 
@@ -1054,10 +1021,7 @@
 
                     <div class="col-12 col-md-6 col-xl-4">
 
-                        <a
-                            href="{{ route('pemesanans.index') }}"
-                            class="quick-card"
-                        >
+                        <a href="{{ route('pemesanans.index') }}" class="quick-card">
 
                             <div class="quick-icon">
 
@@ -1095,10 +1059,7 @@
 
                     <div class="col-12 col-md-6 col-xl-4">
 
-                        <a
-                            href="{{ route('reservasis.index') }}"
-                            class="quick-card"
-                        >
+                        <a href="{{ route('reservasis.index') }}" class="quick-card">
 
                             <div class="quick-icon">
 
@@ -1136,10 +1097,7 @@
 
                     <div class="col-12 col-md-6 col-xl-4">
 
-                        <a
-                            href="{{ route('laporan.index') }}"
-                            class="quick-card"
-                        >
+                        <a href="{{ route('laporan.index') }}" class="quick-card">
 
                             <div class="quick-icon">
 
@@ -1192,9 +1150,7 @@
 
 
     {{-- Bootstrap JS --}}
-    <script
-        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 
