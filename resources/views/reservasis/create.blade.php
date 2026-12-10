@@ -172,10 +172,11 @@
                     @csrf
 
                     <h6 class="fw-bold mb-3" style="color: var(--cafe-primary);">
-                        <i class="bi bi-person-lines-fill me-1"></i> Data Pemesan & Meja
+                        <i class="bi bi-person-lines-fill me-1"></i> Data Pemesan & Jadwal Meja
                     </h6>
 
                     <div class="row g-3 mb-4">
+                        <!-- Baris 1: Identitas Pemesan -->
                         <div class="col-md-6">
                             <label class="form-label">Nama Pelanggan <span class="text-danger">*</span></label>
                             <input type="text" name="nama_pelanggan" class="form-control"
@@ -188,36 +189,35 @@
                                 placeholder="08xxxxxxxxxx" required>
                         </div>
 
-                        <div class="col-md-6">
-                            <label class="form-label">Meja <span class="text-danger">*</span></label>
-                            <select name="meja_id" class="form-select" required>
-                                <option value="">-- Pilih Meja --</option>
-                                @forelse ($mejas as $m)
-                                    <option value="{{ $m->id }}" {{ old('meja_id') == $m->id ? 'selected' : '' }}>
-                                        Meja {{ $m->nomor_meja }} (Kapasitas {{ $m->kapasitas }} orang)
-                                    </option>
-                                @empty
-                                    <option value="" disabled>Tidak ada meja tersedia</option>
-                                @endforelse
-                            </select>
-                        </div>
-
-                        <div class="col-md-6">
-                            <label class="form-label">Jumlah Orang <span class="text-danger">*</span></label>
-                            <input type="number" name="jumlah_orang" class="form-control"
-                                value="{{ old('jumlah_orang', 1) }}" min="1" required>
-                        </div>
-
+                        <!-- Baris 2: Waktu & Jumlah Tamu (Diisi dulu sebelum pilih meja) -->
                         <div class="col-md-4">
                             <label class="form-label">Tanggal Reservasi <span class="text-danger">*</span></label>
-                            <input type="date" name="tanggal_reservasi" class="form-control"
-                                value="{{ old('tanggal_reservasi') }}" required>
+                            <input type="date" name="tanggal_reservasi" id="tanggal_reservasi" class="form-control"
+                                value="{{ old('tanggal_reservasi') }}" min="{{ date('Y-m-d') }}" required>
                         </div>
 
                         <div class="col-md-4">
                             <label class="form-label">Jam Reservasi <span class="text-danger">*</span></label>
-                            <input type="time" name="jam_reservasi" class="form-control"
+                            <input type="time" name="jam_reservasi" id="jam_reservasi" class="form-control"
                                 value="{{ old('jam_reservasi') }}" required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Jumlah Orang <span class="text-danger">*</span></label>
+                            <input type="number" name="jumlah_orang" id="jumlah_orang" class="form-control"
+                                value="{{ old('jumlah_orang', 1) }}" min="1" required>
+                        </div>
+
+                        <!-- Baris 3: Pemilihan Meja & Status -->
+                        <div class="col-md-8">
+                            <label class="form-label">Meja Tersedia <span class="text-danger">*</span></label>
+                            <select name="meja_id" id="meja_id" class="form-select" required disabled>
+                                <option value="">-- Isi Tanggal & Jam Reservasi terlebih dahulu --</option>
+                            </select>
+                            <small class="text-muted" id="info-cek-meja">
+                                Sistem otomatis memfilter meja yang kosong pada tanggal, jam, dan kapasitas tamu yang
+                                dipilih.
+                            </small>
                         </div>
 
                         <div class="col-md-4">
@@ -380,6 +380,87 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
+            // ==========================================
+            // 1. LOGIKA CEK KETERSEDIAAN MEJA OTOMATIS
+            // ==========================================
+            const inputTanggal = document.getElementById('tanggal_reservasi');
+            const inputJam = document.getElementById('jam_reservasi');
+            const inputJumlahOrang = document.getElementById('jumlah_orang');
+            const selectMeja = document.getElementById('meja_id');
+            const infoCekMeja = document.getElementById('info-cek-meja');
+            const oldMejaId = "{{ old('meja_id') }}";
+
+            async function muatKetersediaanMeja() {
+                const tanggal = inputTanggal.value;
+                const jam = inputJam.value;
+                const jumlahOrang = inputJumlahOrang.value || 1;
+
+                if (!tanggal || !jam) {
+                    selectMeja.disabled = true;
+                    selectMeja.innerHTML =
+                        '<option value="">-- Isi Tanggal & Jam Reservasi terlebih dahulu --</option>';
+                    return;
+                }
+
+                selectMeja.disabled = true;
+                selectMeja.innerHTML = '<option value="">Memeriksa ketersediaan meja...</option>';
+
+                try {
+                    const url =
+                        `{{ route('reservasis.cekMeja') }}?tanggal=${encodeURIComponent(tanggal)}&jam=${encodeURIComponent(jam)}&jumlah_orang=${encodeURIComponent(jumlahOrang)}`;
+                    const response = await fetch(url);
+                    const result = await response.json();
+
+                    selectMeja.innerHTML = '<option value="">-- Pilih Meja Tersedia --</option>';
+
+                    if (result.status === 'ok' && result.data.length > 0) {
+                        let adaYangTersedia = false;
+
+                        result.data.forEach(function (meja) {
+                            const option = document.createElement('option');
+                            option.value = meja.id;
+
+                            if (meja.tersedia) {
+                                adaYangTersedia = true;
+                                option.textContent =
+                                    `Meja ${meja.nomor_meja} (Kapasitas ${meja.kapasitas} orang) — Tersedia`;
+                                if (oldMejaId && String(oldMejaId) === String(meja.id)) {
+                                    option.selected = true;
+                                }
+                            } else {
+                                option.disabled = true;
+                                option.textContent =
+                                    `Meja ${meja.nomor_meja} (Kapasitas ${meja.kapasitas} orang) — [${meja.alasan}]`;
+                            }
+
+                            selectMeja.appendChild(option);
+                        });
+
+                        selectMeja.disabled = false;
+                        infoCekMeja.innerHTML = adaYangTersedia ?
+                            '<span class="text-success"><i class="bi bi-check-circle me-1"></i>Daftar meja diperbarui sesuai jadwal pilihan.</span>' :
+                            '<span class="text-danger"><i class="bi bi-x-circle me-1"></i>Semua meja penuh atau kapasitas tidak mencukupi di jam ini.</span>';
+                    } else {
+                        selectMeja.innerHTML = '<option value="" disabled>Data meja belum tersedia</option>';
+                    }
+                } catch (error) {
+                    console.error('Gagal mengecek meja:', error);
+                    selectMeja.innerHTML = '<option value="">Gagal memuat data meja</option>';
+                }
+            }
+
+            if (inputTanggal) inputTanggal.addEventListener('change', muatKetersediaanMeja);
+            if (inputJam) inputJam.addEventListener('change', muatKetersediaanMeja);
+            if (inputJumlahOrang) inputJumlahOrang.addEventListener('input', muatKetersediaanMeja);
+
+            // Jalankan otomatis jika halaman reload karena validasi error (old input ada)
+            if (inputTanggal && inputTanggal.value && inputJam && inputJam.value) {
+                muatKetersediaanMeja();
+            }
+
+            // ==========================================
+            // 2. LOGIKA PERHITUNGAN MENU & PEMBAYARAN
+            // ==========================================
             let menuIndex = 1;
 
             const formReservasi = document.getElementById('form-reservasi');

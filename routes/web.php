@@ -51,6 +51,7 @@ Route::middleware('ceklogin')->group(function () {
 
     /* RESERVASI (Kasir & Manager) */
     Route::middleware('role:kasir,manager')->group(function () {
+        Route::get('/reservasis/cek-meja', [ReservasiController::class, 'cekMeja'])->name('reservasis.cekMeja');
         Route::resource('reservasis', ReservasiController::class);
     });
 

@@ -80,7 +80,7 @@
             background: #f8faf8;
             border: 1.5px solid #e1e7e2;
             color: #6d7f71;
-            font-weight: 600;
+            font-weight: 60;
         }
 
         .kode-info {
