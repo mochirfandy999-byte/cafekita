@@ -21,9 +21,7 @@ class LaporanController extends Controller
             $metodePembayaran = null;
         }
 
-        // =========================
-        // LAPORAN PEMESANAN
-        // =========================
+
         $pemesananQuery = Pemesanan::with(['user', 'meja'])
             ->orderBy('created_at', 'desc');
 
@@ -61,9 +59,7 @@ class LaporanController extends Controller
             ->where('status', 'selesai')
             ->count();
 
-        // =========================
-        // LAPORAN PEMBAYARAN / PENDAPATAN
-        // =========================
+
         $pembayaranQuery = Pembayaran::with(['pemesanan', 'reservasi'])
             ->latest();
 
@@ -84,10 +80,8 @@ class LaporanController extends Controller
             );
         }
 
-        // Ambil daftar pembayaran sesuai filter
         $pembayarans = $pembayaranQuery->get();
 
-        // Total pendapatan hanya menghitung pembayaran lunas
         $totalPendapatan = (clone $pembayaranQuery)
             ->where('status', 'lunas')
             ->sum('total_bayar');

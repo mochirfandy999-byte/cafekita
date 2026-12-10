@@ -7,9 +7,6 @@ use Illuminate\Http\Request;
 
 class LaporanBahanBakuController extends Controller
 {
-    /**
-     * Menampilkan daftar stok bahan baku untuk diperiksa & dikelola Staff Dapur.
-     */
     public function index(Request $request)
     {
         $bahanBakus = BahanBaku::orderBy('id')->get();
