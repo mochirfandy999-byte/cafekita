@@ -595,81 +595,6 @@
 
             </div>
 
-            {{-- Laporan Stok Bahan Baku (Read-Only untuk Manager) --}}
-            @php
-                $daftarBahanBaku = $bahanBakus ?? \App\Models\BahanBaku::orderBy('nama_bahan')->get();
-            @endphp
-
-            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mt-6">
-                {{-- Header Kartu --}}
-                <div class="flex items-center justify-between mb-5">
-                    <div class="flex items-start gap-3">
-                        <div class="mt-0.5 text-emerald-800">
-                        </div>
-                        <div>
-                            <h2 class="text-base font-bold text-gray-800">Laporan Stok Bahan Baku</h2>
-                            <p class="text-xs text-gray-500 mt-0.5">Data ketersediaan stok bahan baku CafeKita</p>
-                        </div>
-                    </div>
-
-                    <span class="px-3.5 py-1.5 text-xs font-semibold rounded-full bg-gray-100 text-gray-700">
-                        {{ $daftarBahanBaku->count() }} Data
-                    </span>
-                </div>
-
-                {{-- Tabel Stok Bahan Baku --}}
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr
-                                class="border-b border-gray-100 text-[11px] font-semibold uppercase tracking-wider text-gray-400">
-                                <th class="py-3.5 px-4">NO</th>
-                                <th class="py-3.5 px-4">NAMA BAHAN</th>
-                                <th class="py-3.5 px-4">JUMLAH STOK</th>
-                                <th class="py-3.5 px-4">SATUAN</th>
-                                <th class="py-3.5 px-4">STATUS</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-gray-100 text-sm text-gray-700">
-                            @forelse ($daftarBahanBaku as $index => $item)
-                                <tr class="hover:bg-gray-50/70 transition-colors">
-                                    <td class="py-3.5 px-4 text-gray-500">{{ $index + 1 }}</td>
-                                    <td class="py-3.5 px-4 font-semibold text-gray-800">{{ $item->nama_bahan }}</td>
-                                    <td class="py-3.5 px-4 font-bold text-gray-900">{{ $item->jumlah }}</td>
-                                    <td class="py-3.5 px-4 text-gray-600">{{ $item->satuan }}</td>
-                                    <td class="py-3.5 px-4">
-                                        @if ($item->jumlah <= 0)
-                                            <span
-                                                class="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-full bg-red-50 text-red-700 border border-red-200">
-                                                <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
-                                                Habis
-                                            </span>
-                                        @elseif ($item->jumlah <= 5)
-                                            <span
-                                                class="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-full bg-amber-50 text-amber-700 border border-amber-200">
-                                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                                                Menipis
-                                            </span>
-                                        @else
-                                            <span
-                                                class="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                                                Tersedia
-                                            </span>
-                                        @endif
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="5" class="py-8 px-4 text-center text-sm text-gray-400">
-                                        Belum ada data stok bahan baku yang tercatat.
-                                    </td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
-                </div>
-            </div>
 
             {{-- LAPORAN PEMESANAN --}}
             <div class="table-card mb-4">
@@ -734,8 +659,7 @@
                                             </td>
                                             <td>
                                                 @if ($transaksi->meja)
-                                                    <span class="badge rounded-pill"
-                                                        style="background:#edf3ee;color:#304e3a;">
+                                                    <span class="badge rounded-pill" style="background:#edf3ee;color:#304e3a;">
                                                         <i class="bi bi-grid-3x3-gap me-1"></i>
                                                         {{ $transaksi->meja->nomor_meja }}
                                                     </span>
@@ -870,8 +794,7 @@
 
                                             <td>
                                                 @if ($reservasi->meja)
-                                                    <span class="badge rounded-pill"
-                                                        style="background:#edf3ee;color:#304e3a;">
+                                                    <span class="badge rounded-pill" style="background:#edf3ee;color:#304e3a;">
                                                         <i class="bi bi-grid-3x3-gap me-1"></i>
                                                         {{ $reservasi->meja->nomor_meja }}
                                                     </span>
