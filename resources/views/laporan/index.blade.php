@@ -510,6 +510,7 @@
             {{-- STATISTIK --}}
             <div class="row g-3 mb-4">
 
+                {{-- 1. JUMLAH PEMESANAN --}}
                 <div class="col-xl-3 col-md-6">
                     <div class="stat-card">
                         <div class="card-body p-4">
@@ -531,27 +532,7 @@
                 </div>
 
 
-                <div class="col-xl-3 col-md-6">
-                    <div class="stat-card">
-                        <div class="card-body p-4">
-
-                            <div class="stat-icon">
-                                <i class="bi bi-cash-stack"></i>
-                            </div>
-
-                            <div class="stat-number" style="font-size:20px;">
-                                Rp {{ number_format($totalPendapatan, 0, ',', '.') }}
-                            </div>
-
-                            <div class="stat-label">
-                                Total Pendapatan
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-
+                {{-- 2. JUMLAH RESERVASI --}}
                 <div class="col-xl-3 col-md-6">
                     <div class="stat-card">
                         <div class="card-body p-4">
@@ -573,20 +554,43 @@
                 </div>
 
 
+                {{-- 3. JUMLAH BAHAN BAKU --}}
                 <div class="col-xl-3 col-md-6">
                     <div class="stat-card">
                         <div class="card-body p-4">
 
                             <div class="stat-icon">
-                                <i class="bi bi-check-circle"></i>
+                                <i class="bi bi-box-seam"></i>
                             </div>
 
                             <div class="stat-number">
-                                {{ $reservasiSelesai }}
+                                {{ $totalBahanBaku ?? 0 }}
                             </div>
 
                             <div class="stat-label">
-                                Reservasi Selesai
+                                Jumlah Bahan Baku
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                {{-- 4. TOTAL PENDAPATAN --}}
+                <div class="col-xl-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="card-body p-4">
+
+                            <div class="stat-icon">
+                                <i class="bi bi-cash-stack"></i>
+                            </div>
+
+                            <div class="stat-number" style="font-size:20px;">
+                                Rp {{ number_format($totalPendapatan, 0, ',', '.') }}
+                            </div>
+
+                            <div class="stat-label">
+                                Total Pendapatan
                             </div>
 
                         </div>
@@ -594,7 +598,6 @@
                 </div>
 
             </div>
-
 
             {{-- LAPORAN PEMESANAN --}}
             <div class="table-card mb-4">
@@ -903,16 +906,18 @@
                                 <tbody>
                                     @forelse ($bahanBakus ?? [] as $index => $bahan)
                                         @php
-                                            $stok = (int) ($bahan->stok ?? 0);
-                                            if ($stok >= 3) {
-                                                $badgeClass = 'bg-success-subtle text-success';
-                                                $dotColor = '#198754';
-                                            } elseif ($stok >= 1) {
+                                            $nilaiStok = $bahan->jumlah ?? 0;
+                                            $angkaStok = (float) $nilaiStok;
+
+                                            if ($angkaStok <= 0) {
+                                                $badgeClass = 'bg-danger-subtle text-danger';
+                                                $dotColor = '#dc3545';
+                                            } elseif ($angkaStok <= 2) {
                                                 $badgeClass = 'bg-warning-subtle text-warning-emphasis';
                                                 $dotColor = '#d97706';
                                             } else {
-                                                $badgeClass = 'bg-danger-subtle text-danger';
-                                                $dotColor = '#dc3545';
+                                                $badgeClass = 'bg-success-subtle text-success';
+                                                $dotColor = '#198754';
                                             }
                                         @endphp
                                         <tr>
@@ -924,12 +929,12 @@
                                                     style="font-size: 0.85rem;">
                                                     <span
                                                         style="width: 7px; height: 7px; border-radius: 50%; background-color: {{ $dotColor }}; display: inline-block;"></span>
-                                                    {{ $stok }}
+                                                    {{ $nilaiStok }}
                                                 </span>
                                             </td>
                                             <td class="text-muted">{{ $bahan->satuan ?? '-' }}</td>
                                             <td class="pe-4 text-muted small">
-                                                {{ $bahan->updated_at ? $bahan->updated_at->format('d-m-Y H:i') : '-' }}
+                                                {{ $bahan->updated_at ? \Carbon\Carbon::parse($bahan->updated_at)->format('d-m-Y H:i') : '-' }}
                                             </td>
                                         </tr>
                                     @empty

@@ -92,9 +92,9 @@ class LaporanController extends Controller
             ->sum('total_bayar');
 
         // =========================
-// LAPORAN BAHAN BAKU
-// =========================
-        $bahanBakuQuery = BahanBaku::orderBy('updated_at', 'desc');
+        // LAPORAN BAHAN BAKU
+        // =========================
+        $bahanBakuQuery = BahanBaku::query();
 
         if ($tanggalMulai) {
             $bahanBakuQuery->whereDate('updated_at', '>=', $tanggalMulai);
@@ -104,7 +104,7 @@ class LaporanController extends Controller
             $bahanBakuQuery->whereDate('updated_at', '<=', $tanggalSelesai);
         }
 
-        $bahanBakus = $bahanBakuQuery->get();
+        $bahanBakus = $bahanBakuQuery->orderByDesc('jumlah')->get();
         $totalBahanBaku = $bahanBakus->count();
 
         return view('laporan.index', compact(
