@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Pemesanan;
+use App\Models\BahanBaku;
 use App\Models\Reservasi;
 use App\Models\Pembayaran;
 use Illuminate\Http\Request;
@@ -21,7 +22,9 @@ class LaporanController extends Controller
             $metodePembayaran = null;
         }
 
-
+        // =========================
+        // LAPORAN PEMESANAN
+        // =========================
         $pemesananQuery = Pemesanan::with(['user', 'meja'])
             ->orderBy('created_at', 'desc');
 
@@ -59,7 +62,9 @@ class LaporanController extends Controller
             ->where('status', 'selesai')
             ->count();
 
-
+        // =========================
+        // LAPORAN PEMBAYARAN
+        // =========================
         $pembayaranQuery = Pembayaran::with(['pemesanan', 'reservasi'])
             ->latest();
 
@@ -86,10 +91,28 @@ class LaporanController extends Controller
             ->where('status', 'lunas')
             ->sum('total_bayar');
 
+        // =========================
+// LAPORAN BAHAN BAKU
+// =========================
+        $bahanBakuQuery = BahanBaku::orderBy('updated_at', 'desc');
+
+        if ($tanggalMulai) {
+            $bahanBakuQuery->whereDate('updated_at', '>=', $tanggalMulai);
+        }
+
+        if ($tanggalSelesai) {
+            $bahanBakuQuery->whereDate('updated_at', '<=', $tanggalSelesai);
+        }
+
+        $bahanBakus = $bahanBakuQuery->get();
+        $totalBahanBaku = $bahanBakus->count();
+
         return view('laporan.index', compact(
             'pemesanans',
             'reservasis',
             'pembayarans',
+            'bahanBakus',
+            'totalBahanBaku',
             'jumlahPemesanan',
             'totalPendapatan',
             'jumlahReservasi',

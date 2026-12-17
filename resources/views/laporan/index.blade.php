@@ -870,6 +870,80 @@
                 </div>
 
 
+                <!-- Card Laporan Rekap Bahan Baku (Tampilan Manager) -->
+                <div class="card border-0 shadow-sm rounded-4 mt-4">
+                    <div
+                        class="card-header bg-white border-0 pt-4 pb-3 px-4 d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-0 fw-bold text-dark d-flex align-items-center gap-2">
+                                <i class="bi bi-table text-secondary"></i> Laporan Rekap Bahan Baku
+                            </h5>
+                            <small class="text-muted">Data stok bahan baku CafeKita</small>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge bg-light text-dark border rounded-pill px-3 py-2">
+                                {{ ($bahanBakus ?? collect())->count() }} Data
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="card-body px-0 pb-3 pt-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light text-uppercase small text-muted"
+                                    style="font-size: 0.75rem; letter-spacing: 0.04em;">
+                                    <tr>
+                                        <th class="ps-4" style="width: 60px;">NO</th>
+                                        <th>NAMA BAHAN BAKU</th>
+                                        <th class="text-center">STOK TERSEDIA</th>
+                                        <th>SATUAN</th>
+                                        <th class="pe-4">TERAKHIR DIPERBARUI</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @forelse ($bahanBakus ?? [] as $index => $bahan)
+                                        @php
+                                            $stok = (int) ($bahan->stok ?? 0);
+                                            if ($stok >= 3) {
+                                                $badgeClass = 'bg-success-subtle text-success';
+                                                $dotColor = '#198754';
+                                            } elseif ($stok >= 1) {
+                                                $badgeClass = 'bg-warning-subtle text-warning-emphasis';
+                                                $dotColor = '#d97706';
+                                            } else {
+                                                $badgeClass = 'bg-danger-subtle text-danger';
+                                                $dotColor = '#dc3545';
+                                            }
+                                        @endphp
+                                        <tr>
+                                            <td class="ps-4 text-muted">{{ $index + 1 }}</td>
+                                            <td class="fw-semibold text-dark">{{ $bahan->nama_bahan ?? $bahan->nama }}</td>
+                                            <td class="text-center">
+                                                <span
+                                                    class="badge rounded-pill {{ $badgeClass }} px-3 py-1 fw-semibold d-inline-flex align-items-center gap-1"
+                                                    style="font-size: 0.85rem;">
+                                                    <span
+                                                        style="width: 7px; height: 7px; border-radius: 50%; background-color: {{ $dotColor }}; display: inline-block;"></span>
+                                                    {{ $stok }}
+                                                </span>
+                                            </td>
+                                            <td class="text-muted">{{ $bahan->satuan ?? '-' }}</td>
+                                            <td class="pe-4 text-muted small">
+                                                {{ $bahan->updated_at ? $bahan->updated_at->format('d-m-Y H:i') : '-' }}
+                                            </td>
+                                        </tr>
+                                    @empty
+                                        <tr>
+                                            <td colspan="5" class="text-center text-muted py-4">
+                                                Belum ada data bahan baku.
+                                            </td>
+                                        </tr>
+                                    @endforelse
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
 
 
 

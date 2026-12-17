@@ -612,51 +612,43 @@
 
 
             {{-- Data Meja (Hanya Kasir) --}}
-            @if(auth()->user()->role === 'kasir')
-
+            @if (auth()->user()->role === 'kasir')
                 <a href="{{ route('mejas.index') }}" class="{{ request()->routeIs('mejas.*') ? 'active' : '' }}">
                     <i class="bi bi-grid-3x3-gap-fill"></i>
                     <span>Data Meja</span>
                 </a>
-
             @endif
             {{-- Data Menu (Hanya Kasir) --}}
-            @if(auth()->user()->role === 'kasir')
+            @if (auth()->user()->role === 'kasir')
                 <a href="{{ route('menus.index') }}" class="{{ request()->routeIs('menus.*') ? 'active' : '' }}">
                     <i class="bi bi-journal-text"></i>
                     <span>Data Menu</span>
                 </a>
             @endif
             {{-- Pemesanan (Kasir & Staff Dapur) --}}
-            @if(in_array(auth()->user()->role, ['kasir', 'staff_dapur']))
-
+            @if (auth()->user()->role === 'kasir')
                 <a href="{{ route('pemesanans.index') }}" class="{{ request()->routeIs('pemesanans.*') ? 'active' : '' }}">
                     <i class="bi bi-receipt-cutoff"></i>
                     <span>Pemesanan</span>
                 </a>
-
             @endif
 
 
             {{-- Reservasi (Hanya Kasir) --}}
-            @if(auth()->user()->role === 'kasir')
-
+            @if (auth()->user()->role === 'kasir')
                 <a href="{{ route('reservasis.index') }}" class="{{ request()->routeIs('reservasis.*') ? 'active' : '' }}">
                     <i class="bi bi-calendar-check-fill"></i>
                     <span>Reservasi</span>
                 </a>
-
             @endif
 
 
             {{-- Laporan (Khusus Manager) --}}
-            @if(auth()->user()->role === ['manager', 'kasir'])
-
+            @if (auth()->user()->role === ['manager', 'kasir'])
                 <a href="{{ route('laporan.index') }}" class="{{ request()->routeIs('laporan.*') ? 'active' : '' }}">
                     <i class="bi bi-bar-chart-fill"></i>
                     <span>Laporan</span>
                 </a>
-
             @endif
 
         </div>
@@ -783,10 +775,96 @@
 
         <div class="row g-3">
 
+            {{-- KHUSUS MANAGER: Laporan Pemesanan, Reservasi & Pendapatan --}}
+            @if (auth()->user()->role === 'manager')
+                {{-- LAPORAN PEMESANAN --}}
+                <div class="col-12 col-md-4">
 
-            {{-- RINGKASAN DATA MEJA (Kasir & Manager) --}}
-            @if(in_array(auth()->user()->role, ['kasir', 'manager']))
+                    <div class="stat-card">
 
+                        <div class="stat-top">
+
+                            <div class="stat-icon">
+
+                                <i class="bi bi-receipt-cutoff"></i>
+
+                            </div>
+
+                        </div>
+
+                        <div class="stat-number">
+                            {{ \App\Models\Pemesanan::count() }}
+                        </div>
+
+                        <div class="stat-label">
+                            Laporan Pemesanan
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                {{-- LAPORAN RESERVASI --}}
+                <div class="col-12 col-md-4">
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <div class="stat-icon gold">
+
+                                <i class="bi bi-calendar-check-fill"></i>
+
+                            </div>
+
+                        </div>
+
+                        <div class="stat-number">
+                            {{ \App\Models\Reservasi::count() }}
+                        </div>
+
+                        <div class="stat-label">
+                            Laporan Reservasi
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                {{-- TOTAL PENDAPATAN --}}
+                <div class="col-12 col-md-4">
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <div class="stat-icon">
+
+                                <i class="bi bi-cash-stack"></i>
+
+                            </div>
+
+                        </div>
+
+                        <div class="stat-number">
+                            @php
+                                $totalPendapatan = \App\Models\Pembayaran::where('status', 'lunas')->sum('total_bayar');
+                            @endphp
+                            Rp {{ number_format($totalPendapatan, 0, ',', '.') }}
+                        </div>
+
+                        <div class="stat-label">
+                            Total Pendapatan
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {{-- RINGKASAN DATA MEJA (Khusus Kasir) --}}
+            @elseif (auth()->user()->role === 'kasir')
                 <div class="col-12 col-sm-6 col-xl-3">
 
                     <div class="stat-card">
@@ -896,9 +974,7 @@
                     </div>
 
                 </div>
-
             @else
-
                 {{-- KHUSUS STAFF DAPUR --}}
 
                 <div class="col-12 col-md-6">
@@ -953,7 +1029,6 @@
                     </div>
 
                 </div>
-
             @endif
 
         </div>
@@ -979,8 +1054,7 @@
 
 
                 {{-- DATA MEJA (Hanya Kasir) --}}
-                @if(auth()->user()->role === 'kasir')
-
+                @if (auth()->user()->role === 'kasir')
                     <div class="col-12 col-md-6 col-xl-4">
 
                         <a href="{{ route('mejas.index') }}" class="quick-card">
@@ -1012,13 +1086,11 @@
                         </a>
 
                     </div>
-
                 @endif
 
 
                 {{-- PEMESANAN (Kasir & Staff Dapur) --}}
-                @if(in_array(auth()->user()->role, ['kasir', 'staff_dapur']))
-
+                @if (auth()->user()->role === 'kasir')
                     <div class="col-12 col-md-6 col-xl-4">
 
                         <a href="{{ route('pemesanans.index') }}" class="quick-card">
@@ -1050,13 +1122,11 @@
                         </a>
 
                     </div>
-
                 @endif
 
 
                 {{-- RESERVASI (Hanya Kasir) --}}
-                @if(auth()->user()->role === 'kasir')
-
+                @if (auth()->user()->role === 'kasir')
                     <div class="col-12 col-md-6 col-xl-4">
 
                         <a href="{{ route('reservasis.index') }}" class="quick-card">
@@ -1088,13 +1158,11 @@
                         </a>
 
                     </div>
-
                 @endif
 
 
                 {{-- LAPORAN (Khusus Manager) --}}
-                @if(auth()->user()->role === 'manager')
-
+                @if (auth()->user()->role === 'manager')
                     <div class="col-12 col-md-6 col-xl-4">
 
                         <a href="{{ route('laporan.index') }}" class="quick-card">
@@ -1126,7 +1194,6 @@
                         </a>
 
                     </div>
-
                 @endif
 
             </div>
